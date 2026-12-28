@@ -202,13 +202,51 @@
   .msg{padding:26px 0;color:var(--muted);font-weight:500}
   body.focus .top,body.focus .foot,body.focus .read-head{display:none}
 
+  /* ---------- Escuchar mientras se lee o se escribe ---------- */
+  .who{display:flex;gap:18px;align-items:center}.who>div{min-width:0}
+  .art{position:relative;display:block;flex:none;width:58px;height:58px;overflow:hidden}
+  .art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #rCover .art{width:84px;height:84px}
+  .media{background:var(--bg)}
+  .media .frame{width:100%;background:var(--soft)}
+  .media .frame.youtube{height:clamp(200px,20vw,240px)}
+  .media .frame.spotify{height:152px}
+  .media iframe{display:block;width:100%;height:100%;border:0}
+  .mctl{display:flex;gap:6px;margin-top:8px}
+  .mctl button,.mctl select{border:1px solid var(--ink);background:none;min-height:40px;padding:0 10px;font-weight:600;font-size:13px;white-space:nowrap}
+  .mctl select{background:var(--bg);padding-right:2px}
+  .mctl button:hover{background:var(--ink);color:var(--bg)}
+  .mctl [data-m=loop]{flex:1;min-width:0;padding-inline:6px}
+  .mctl svg{width:16px;height:16px;display:block}
+  .mnote{font-size:13px;color:var(--muted);margin-top:6px}.mnote:empty{display:none}
+  .mlinks{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-top:4px}
+  .mlinks button{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+  .mlinks a{padding:4px 0;text-underline-offset:3px}
+  .rmain{min-width:0}
+  #rMedia{margin-bottom:22px}
+  @media (min-width:761px){#rMedia.open{max-width:400px}}
+  @media (min-width:1100px){
+    .read-body:has(#rMedia.open){display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+    #rMedia.open{order:2;position:sticky;top:calc(var(--bar-h,58px) + 16px);margin:0}
+  }
+  #dLink fieldset{border:0;padding:0;margin:0;display:flex;gap:8px 20px;flex-wrap:wrap}
+  #dLink legend{font-weight:600;font-size:14px;margin-bottom:4px;padding:0}
+  #dLink fieldset label{flex-direction:row;align-items:center;font-weight:400}
+  #dLink input[type=radio]{width:18px;height:18px;accent-color:var(--coral)}
+  #lnkFields{display:flex;flex-direction:column;gap:12px}
+  #lnkCover{height:110px;width:auto;max-width:100%;margin-bottom:12px;display:block}
+  .btn:disabled{opacity:.45;pointer-events:none}
+
   /* ---------- Editor ---------- */
   .edit-head{padding-block:clamp(14px,2.4vw,30px) 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}
   .edit-head h1{font-size:clamp(26px,3.2vw,38px)}
   .edit-head p{color:var(--muted);font-size:14px}
   .tabs{display:none}
-  .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);height:calc(100vh - 190px);min-height:420px}
-  #text{border:0;resize:none;outline-offset:-3px;background:var(--band);color:#fff;font:400 15px/1.75 var(--mono);padding:26px max(20px,env(safe-area-inset-right)) 40px max(var(--pad),env(safe-area-inset-left));width:100%;height:100%;tab-size:2}
+  .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-top:1px solid var(--line);height:calc(100vh - 190px);min-height:420px}
+  #text{grid-row:1/3;border:0;resize:none;outline-offset:-3px;background:var(--band);color:#fff;font:400 15px/1.75 var(--mono);padding:26px max(20px,env(safe-area-inset-right)) 40px max(var(--pad),env(safe-area-inset-left));width:100%;height:100%;tab-size:2}
+  .editor .live{grid-column:2;grid-row:1/3}
+  .editor .media:not([hidden])+.live{grid-row:2}
+  .editor .media{grid-column:2;grid-row:1;padding:14px max(20px,env(safe-area-inset-right)) 12px clamp(20px,3vw,44px);border-bottom:1px solid var(--line)}
   .live{overflow:auto;padding:26px max(20px,env(safe-area-inset-right)) 60px clamp(20px,3vw,44px);min-width:0}
   .live h2{font-size:28px}
   .live .by{font-weight:500;margin-bottom:16px}
@@ -267,9 +305,16 @@
     .block.chorus,.block.bridge{margin-inline:-.7em;padding-inline:.7em}
     .tabs{display:flex;margin-bottom:12px}
     .tabs button{flex:1}
-    .editor{display:block;height:calc(100dvh - 285px);min-height:340px}
+    .editor{display:flex;flex-direction:column;height:auto}
+    .editor .media{order:-1}
+    #text,.editor .live{height:calc(100dvh - 285px);min-height:340px}
+    .editor:has(.media.open) #text,.editor:has(.media.open) .live{height:46dvh;min-height:250px}
+    .editor .media{padding:12px var(--pad)}
+    #rMedia.open{position:sticky;top:0;z-index:4;margin-inline:calc(-1*var(--pad));padding:8px var(--pad) 6px;border-bottom:1px solid var(--line)}
+    .media .frame.youtube{height:200px}
+    .who{gap:13px}#rCover .art{width:64px;height:64px}
     .editor>[data-off]{display:none}
-    .live{height:100%;padding-left:var(--pad)}
+    .live{padding-left:var(--pad)}
     #text{font-size:16px}
     body.reading .foot{margin-bottom:72px}
     .toast{bottom:84px}
@@ -278,7 +323,7 @@
   @media (prefers-reduced-motion:reduce){#needle{transition:none}}
   @media print{
     :root,:root[data-theme="dark"]{--bg:#fff;--ink:#000;--muted:#444;--accent:#9c2b20;--line:#ccc;--soft:#f3f4f8;color-scheme:light}
-    .top,.foot,.bar,.actions,.chords,.views,.toast,.edit-head,#text,.tabs{display:none !important}
+    .top,.foot,.bar,.actions,.chords,.views,.media,#rCover,.toast,.edit-head,#text,.tabs{display:none !important}
     .wrap{padding-inline:0}
     .read-head{padding-block:0 10px}
     .read-body{padding:0}
@@ -333,7 +378,7 @@
 
   <section id="vRead" class="read" hidden>
     <div class="read-head wrap">
-      <div><h1 id="rTitle"></h1><p id="rBy"></p></div>
+      <div class="who"><span id="rCover"></span><div><h1 id="rTitle"></h1><p id="rBy"></p></div></div>
       <div class="actions">
         <a class="btn small" id="rEdit" href="#/">Editar</a>
         <button class="btn small ghost" id="rRename" type="button">Cambiar nombre</button>
@@ -354,6 +399,8 @@
       <div class="ctl push"><button type="button" id="btnMore" aria-expanded="false" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button><button type="button" id="btnFocus" aria-pressed="false" aria-label="Vista completa" title="Vista completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button></div>
     </div></div>
     <div class="read-body wrap" id="rBody">
+      <aside class="media" id="rMedia" aria-label="Escuchar la canción" hidden></aside>
+      <div class="rmain">
       <div class="views" id="views" hidden>
         <div class="seg" id="viewSeg" role="group" aria-label="Ver como"><button type="button" data-v="staff">Partitura</button><button type="button" data-v="guitar">Tab guitarra</button><button type="button" data-v="violin">Tab violín</button></div>
         <select class="field" id="partSel" aria-label="Instrumento o voz" hidden></select>
@@ -364,6 +411,7 @@
         <header><h2>Acordes de esta canción</h2><div class="seg" id="inst"><button type="button" data-i="guitar">Guitarra</button><button type="button" data-i="uke">Ukelele</button><button type="button" data-i="piano">Piano</button></div></header>
         <div class="shapes" id="shapes"></div>
       </section>
+      </div>
     </div>
   </section>
 
@@ -384,10 +432,10 @@
   <section id="vEdit" hidden>
     <div class="edit-head wrap">
       <div><h1 id="eTitle"></h1><p id="eState" role="status"></p></div>
-      <div class="actions"><button class="btn small ghost" id="eRevert" type="button" hidden>Deshacer cambios</button><a class="btn small" id="eRead" href="#/">Leer</a></div>
+      <div class="actions"><button class="btn small ghost" id="eLink" type="button">Agregar link</button><button class="btn small ghost" id="eRevert" type="button" hidden>Deshacer cambios</button><a class="btn small" id="eRead" href="#/">Leer</a></div>
     </div>
     <div class="wrap"><div class="tabs seg" id="tabs"><button type="button" data-t="text" aria-pressed="true">Editar</button><button type="button" data-t="live" aria-pressed="false">Vista previa</button></div></div>
-    <div class="editor"><textarea id="text" spellcheck="false" aria-label="Texto de la canción o partitura"></textarea><div class="live" id="live" data-off></div></div>
+    <div class="editor"><textarea id="text" spellcheck="false" aria-label="Texto de la canción o partitura"></textarea><aside class="media" id="eMedia" aria-label="Escuchar la canción" hidden></aside><div class="live" id="live" data-off></div></div>
   </section>
 </main>
 
@@ -399,11 +447,23 @@
 <dialog id="dAdd" aria-labelledby="dAddT"><div class="dlg">
   <h2 id="dAddT">Añadir</h2>
   <button class="choice" type="button" data-new="song"><b>Escribir una canción</b><span>Letra con acordes entre corchetes, en formato ChordPro</span></button>
+  <button class="choice" type="button" id="pickLink"><b>Agregar desde link</b><span>Pega el link de YouTube o Spotify y escucha la canción mientras la escribes</span></button>
   <button class="choice" type="button" id="pickFiles"><b>Subir archivos</b><span>PDF, fotos, MusicXML (MuseScore), ABC o ChordPro. Varias fotos juntas forman una sola partitura.</span></button>
   <button class="choice" type="button" data-new="abc"><b>Escribir una partitura</b><span>Notación ABC, que se convierte en pentagrama</span></button>
   <div class="end"><button class="btn small ghost" type="button" data-close>Cerrar</button></div>
 </div></dialog>
 <input type="file" id="file" multiple hidden accept=".cho,.crd,.chordpro,.chopro,.pro,.txt,.abc,.musicxml,.xml,.mxl,.pdf,application/pdf,image/*">
+
+<dialog id="dLink" aria-labelledby="lnkT"><form class="dlg" id="lnkForm">
+  <h2 id="lnkT"></h2>
+  <label>Link<input class="field" id="lnkUrl" type="text" inputmode="url" autocomplete="off" placeholder="https://…"></label>
+  <p id="lnkMsg" role="status"></p>
+  <div id="lnkMore" hidden><img id="lnkCover" alt="" hidden>
+    <div id="lnkFields"><label>Título<input class="field" id="lnkTitle"></label><label>Artista<input class="field" id="lnkBy"></label>
+      <fieldset><legend>Guardar como</legend><label><input type="radio" name="kind" value="song" checked>Canción con acordes</label><label><input type="radio" name="kind" value="abc">Partitura (ABC)</label></fieldset></div></div>
+  <p>La letra y los acordes los escribes o los pegas tú.</p>
+  <div class="end"><button class="btn small ghost" type="button" data-close>Cancelar</button><button class="btn small" id="lnkOk" disabled>Crear</button></div>
+</form></dialog>
 
 <dialog id="dName" aria-labelledby="dNameT"><form class="dlg" method="dialog">
   <h2 id="dNameT">Cambiar nombre</h2>
@@ -1077,6 +1137,7 @@
           let text = decodeText(buf).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
           if(text.includes('\u0000')) throw new Error('no es texto');
           const kind = ext === 'abc' || /^X:\s*\d+/m.test(text) && /^K:/m.test(text) ? 'abc' : 'song';
+          if(kind === 'song') text = placeChords(text) || text;
           if(kind === 'song' && !songMeta(text).title.replace('Sin título','')) text = '{title: ' + bare(f) + '}\n' + text;
           made.push(makeItem(kind, { ...metaOf(kind, text), content:text }));
         }
@@ -1425,7 +1486,7 @@
     const hit = x => !q || plain(x.title + ' ' + x.subtitle).includes(q) || (x.kind === 'song' && plain(x.content.replace(/\[[^\]]*\]/g,'')).includes(q));
     const found = pool.filter(hit).sort(prefs.sort === 'recent' ? (a,b) => lastSeen(b) - lastSeen(a) : prefs.sort === 'artist' ? (a,b) => (a.subtitle ? 0 : 1) - (b.subtitle ? 0 : 1) || a.subtitle.localeCompare(b.subtitle, 'es', { sensitivity:'base' }) || byTitle(a,b) : byTitle);
     $('listCount').textContent = q ? count(found.length, 'resultado', 'resultados') : pool.length + ' en tu biblioteca';
-    $('list').innerHTML = found.map(x => `<li class="item"><a href="#/leer/${encodeURIComponent(x.id)}">${cover(x, 300, 300)}<span class="txt"><b>${esc(x.title)}</b><small>${esc([x.subtitle, isScore(x) || filter === 'todo' ? KIND[x.kind] : '', x.lib === DEVICE ? 'solo en este dispositivo' : ''].filter(Boolean).join(' · ') || 'Sin artista')}</small></span></a><button class="link danger" type="button" data-del="${esc(x.id)}" aria-label="Eliminar ${esc(x.title)}">Eliminar</button></li>`).join('');
+    $('list').innerHTML = found.map(x => `<li class="item"><a href="#/leer/${encodeURIComponent(x.id)}">${thumb(x)}<span class="txt"><b>${esc(x.title)}</b><small>${esc([x.subtitle, isScore(x) || filter === 'todo' ? KIND[x.kind] : '', x.lib === DEVICE ? 'solo en este dispositivo' : ''].filter(Boolean).join(' · ') || 'Sin artista')}</small></span></a><button class="link danger" type="button" data-del="${esc(x.id)}" aria-label="Eliminar ${esc(x.title)}">Eliminar</button></li>`).join('');
     const none = $('listEmpty'); none.hidden = found.length > 0;
     if(!found.length) none.innerHTML = q ? '<h3>Nada coincide con esa búsqueda</h3><p>Prueba con otra palabra del título, del artista o de la letra.</p>'
       : filter === 'partituras' ? '<h3>Todavía no hay partituras</h3><p>Sube un PDF, fotos de tus hojas o un archivo de MuseScore exportado como MusicXML.</p><button class="btn" type="button" data-pick>Subir una partitura</button>'
@@ -1458,7 +1519,16 @@
     document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes(x.kind); });
     $('partSel').dataset.at = 0;
     drawReader();
+    const link = linkOf(x.kind, x.content), key = link ? link.service + link.id : '';
+    $('rCover').innerHTML = link && link.cover ? thumb(x) : '';
+    if(!keepScroll || key !== media.key) offerMedia($('rMedia'), link);
   }
+  // Portada del link sobre la ilustración; si la imagen no carga, queda la ilustración
+  function thumb(x){
+    const link = linkOf(x.kind, x.content);
+    return link && link.cover ? `<span class="art">${cover(x, 300, 300)}<img src="${esc(link.cover)}" alt="" loading="lazy" data-art></span>` : cover(x, 300, 300);
+  }
+  document.addEventListener('error', e => { if(e.target.dataset && 'art' in e.target.dataset) e.target.remove(); }, true);
   $('viewSeg').onclick = e => { const b = e.target.closest('button'); if(b){ prefs.views[reading.id] = b.dataset.v; savePrefs(); drawReader(); } };
   $('partSel').onchange = () => { $('partSel').dataset.at = $('partSel').value; drawReader(); };
   async function drawReader(){
@@ -1541,6 +1611,7 @@
   $('scSlow').onclick = () => speedBy(-1); $('scFast').onclick = () => speedBy(1);
   addEventListener('wheel', () => scroll.on && setScroll(false), { passive:true });
   $('rBody').addEventListener('touchstart', () => scroll.on && setScroll(false), { passive:true });
+  new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', $('bar').offsetHeight + 'px')).observe($('bar'));
   let wake = null;
   async function keepAwake(){
     const want = (route.view === 'read' || route.view === 'tuner') && document.visibilityState === 'visible';
@@ -1581,7 +1652,9 @@ C D E F | G A B c | c B A G | F E D C |]
     $('text').value = x.content; $('text').scrollTop = 0;
     $('eRevert').hidden = true;
     $('eState').textContent = isNew ? 'Se guarda sola cuando empieces a escribir' : 'Los cambios se guardan solos';
-    editorHead(); editorTab('text'); drawLive();
+    editorHead(); editorTab('text'); drawLive(); syncMedia();
+    const hint = x.content.indexOf('# Pega o escribe');
+    if(hint >= 0 && innerWidth > 760){ $('text').focus(); $('text').setSelectionRange(hint, x.content.length); }
   }
   function editorHead(){
     const x = editing.item, m = metaOf(x.kind, $('text').value);
@@ -1605,7 +1678,7 @@ C D E F | G A B c | c B A G | F E D C |]
     if(!x || text === x.content) return Promise.resolve(true);
     Object.assign(x, metaOf(x.kind, text), { content:text });
     if(editing.isNew){ editing.isNew = false; history.replaceState(null, '', '#/editar/' + x.id); route.id = x.id; }
-    const done = store(x); editorHead();
+    const done = store(x); editorHead(); syncMedia();
     done.then(ok => { if(ok){ if(editing.item === x && $('text').value === x.content) $('eState').textContent = 'Guardado'; const d = readDraft(); if(d && d.id === x.id && d.content === x.content) saved(DRAFT_KEY, null); } });
     return done;
   }
@@ -1776,7 +1849,7 @@ C D E F | G A B c | c B A G | F E D C |]
     let id = raw; try{ id = decodeURIComponent(raw); }catch(e){}
     if(name === 'anadir'){ history.replaceState(null, '', '#/'); $('dAdd').showModal(); }
     if(editing.item){ commit(); editing.item = null; }
-    setScroll(false); micOff(); tuner.lock = null; readToken++; reading = null; cleanup.forEach(f => f()); cleanup = [];
+    setScroll(false); closeMedia(); micOff(); tuner.lock = null; readToken++; reading = null; cleanup.forEach(f => f()); cleanup = [];
     route = ['canciones','partituras','todo'].includes(name) ? { view:'list', filter:name } : name === 'leer' ? { view:'read', id } : name === 'editar' ? { view:'edit', id } : name === 'afinador' ? { view:'tuner' } : { view:'home' };
     if(route.view !== 'read') focusMode(false);
     $('vHome').hidden = route.view !== 'home'; $('vList').hidden = route.view !== 'list'; $('vRead').hidden = route.view !== 'read'; $('vEdit').hidden = route.view !== 'edit'; $('vTuner').hidden = route.view !== 'tuner';
@@ -1798,6 +1871,7 @@ C D E F | G A B c | c B A G | F E D C |]
   // ---------- Añadir ----------
   document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('dAdd').showModal(); }));
   $('dAdd').addEventListener('click', e => { const b = e.target.closest('[data-new]'); if(b){ $('dAdd').close(); location.hash = b.dataset.new === 'song' ? '#/editar/nueva' : '#/editar/partitura'; } });
+  $('pickLink').onclick = () => { $('dAdd').close(); openLink(); };
   $('pickFiles').onclick = () => { $('dAdd').close(); $('file').click(); };
   $('file').onchange = async () => { const f = [...$('file').files]; $('file').value = ''; if(f.length) await importFiles(f); };
   const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
@@ -1838,6 +1912,247 @@ C D E F | G A B c | c B A G | F E D C |]
     for(const x of visible().filter(x => x.lib === lib)){ const copy = { ...x, lib:code, base:null, dirty:true }; copy.key = code + '/' + x.id; try{ await write(s => s.put(copy)); }catch(e){ toast('No hay espacio para copiar todo. No cambié tu código.'); return; } }
     await useLibrary(code); toast('Listo. Vincula tus otros dispositivos con el código nuevo.');
   };
+
+  // ======================= LINKS DE YOUTUBE Y SPOTIFY =======================
+  // El link se guarda dentro del texto ({x_link: …} en canciones, «% x_link: …» en ABC), así viaja con la canción.
+  function readLink(text){
+    const found = (text || '').match(/(?:https?:\/\/|spotify:)[^\s<>"']+/i) || (text || '').match(/(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|spotify\.com|spotify\.link)\/[^\s<>"']+/i);
+    if(!found) return null;
+    let m = found[0].match(/^spotify:(\w+):([A-Za-z0-9]{22})/);
+    if(m) return m[1] === 'track' ? spotifyLink(m[2]) : { error:'Ese link no es de una canción. Abre la canción en Spotify y copia su link.' };
+    let u; try{ u = new URL(/^https?:/i.test(found[0]) ? found[0] : 'https://' + found[0]); }catch(e){ return null; }
+    const host = u.hostname.toLowerCase().replace(/^(www|m|music)\./,'');
+    if(host === 'youtu.be' || host === 'youtube.com' || host === 'youtube-nocookie.com'){
+      const id = host === 'youtu.be' ? u.pathname.slice(1).split('/')[0] : u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/]+)/) || [])[1] || '';
+      if(!/^[\w-]{11}$/.test(id)) return { error:'Ese link no es de un video. Abre el video en YouTube y copia su link.' };
+      const t = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [];
+      const start = (+t[1] || 0)*3600 + (+t[2] || 0)*60 + (+t[3] || 0);
+      return { service:'youtube', name:'YouTube', id, start, url:'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start + 's' : ''), cover:'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' };
+    }
+    if(host === 'open.spotify.com'){
+      m = u.pathname.match(/^\/(?:intl-[\w-]+\/)?(?:embed\/)?(\w+)\/([A-Za-z0-9]{22})/);
+      return m && m[1] === 'track' ? spotifyLink(m[2]) : { error:'Ese link no es de una canción. Abre la canción en Spotify y copia su link.' };
+    }
+    if(host === 'spotify.link' || host === 'spotify.app.link') return { service:'spotify', name:'Spotify', short:true, url:u.href };
+    return null;
+  }
+  const spotifyLink = id => ({ service:'spotify', name:'Spotify', id, url:'https://open.spotify.com/track/' + id, cover:'' });
+  function okCover(url){ try{ const u = new URL(url); return u.protocol === 'https:' && /(^|\.)(ytimg\.com|scdn\.co|spotifycdn\.com)$/.test(u.hostname) ? u.href : ''; }catch(e){ return ''; } }
+  function fieldIn(kind, text, name){
+    const m = (text || '').match(new RegExp(kind === 'abc' ? '^%\\s*' + name + ':\\s*(\\S+)' : '^\\{\\s*' + name + '\\s*:\\s*(\\S+?)\\s*\\}', 'm'));
+    return m ? m[1] : '';
+  }
+  function linkOf(kind, text){
+    if(kind !== 'song' && kind !== 'abc') return null;
+    const l = readLink(fieldIn(kind, text, 'x_link'));
+    return l && l.id ? { ...l, cover:l.cover || okCover(fieldIn(kind, text, 'x_cover')) } : null;
+  }
+  function withLink(kind, text, link){
+    const clean = text.replace(kind === 'abc' ? /^%\s*x_(?:link|cover):.*\n?/gm : /^\{\s*x_(?:link|cover)\s*:.*\}[ \t]*\n?/gm, '');
+    if(!link) return clean;
+    const line = (n, v) => kind === 'abc' ? '% ' + n + ': ' + v + '\n' : '{' + n + ': ' + v + '}\n';
+    const add = line('x_link', link.url) + (link.service === 'spotify' && link.cover ? line('x_cover', link.cover) : '');
+    // Después de los datos iniciales, para que el título siga siendo lo primero
+    const head = clean.match(kind === 'abc' ? /^(?:X:.*\n)?(?:[TC]:.*\n)*/ : /^(?:\{(?:title|t|artist|subtitle|st|composer|key|capo|tempo|time)\b.*\}[ \t]*\n)*/)[0];
+    return head + add + clean.slice(head.length);
+  }
+  // Título y portada oficiales (oEmbed). Si el servicio no responde, la persona los escribe.
+  async function linkInfo(link){
+    const ask = async url => { const r = await within(fetch(url, { credentials:'omit' }), 9000); if(!r.ok) throw new Error('oembed ' + r.status); return r.json(); };
+    if(link.service === 'youtube'){
+      const d = await ask('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + link.id));
+      return { ...splitTitle(String(d.title || ''), String(d.author_name || '')), link };
+    }
+    const d = await ask('https://open.spotify.com/oembed?url=' + encodeURIComponent(link.url));
+    if(!link.id){
+      const m = String(d.html || '').match(/embed\/(\w+)\/([A-Za-z0-9]{22})/);
+      if(!m || m[1] !== 'track') throw new Error('corto');
+      link = spotifyLink(m[2]);
+    }
+    return { title:String(d.title || ''), artist:'', link:{ ...link, cover:okCover(d.thumbnail_url) } };
+  }
+  function splitTitle(title, channel){
+    const clean = title.replace(/\s*[([][^)\]]*\b(?:official|oficial|video|audio|lyrics?|letra|visualizer|hd|4k|remaster(?:ed|izado)?|en vivo|live)\b[^)\]]*[)\]]/gi,'').replace(/\s*\|\s*(?:official|video|lyrics?|letra).*$/i,'').trim() || title;
+    const m = clean.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+    return m ? { artist:m[1].trim(), title:m[2].trim() } : { title:clean, artist:channel.replace(/\s+-\s+Topic$/,'').replace(/VEVO$/,'').trim() };
+  }
+
+  // ---------- Diálogo ----------
+  const adding = { link:null, token:0, target:null, timer:null };
+  function openLink(target){
+    adding.target = target || null; adding.link = null; adding.token++;
+    $('lnkT').textContent = target ? 'Agregar link a esta canción' : 'Agregar desde link';
+    $('lnkUrl').value = ''; $('lnkTitle').value = ''; $('lnkBy').value = '';
+    $('lnkMore').hidden = true; $('lnkOk').disabled = true; $('lnkOk').textContent = target ? 'Agregar link' : 'Crear';
+    $('lnkMsg').textContent = 'Copia el link de la canción en YouTube o Spotify y pégalo aquí.';
+    $('dLink').showModal(); $('lnkUrl').focus();
+  }
+  async function checkLink(){
+    const token = ++adding.token, text = $('lnkUrl').value.trim(), link = readLink(text);
+    adding.link = null; $('lnkOk').disabled = true;
+    if(!link || link.error){ $('lnkMore').hidden = true; $('lnkMsg').textContent = !text ? 'Copia el link de la canción en YouTube o Spotify y pégalo aquí.' : link ? link.error : 'No reconozco ese link. Tiene que ser de YouTube o Spotify.'; return; }
+    $('lnkMsg').textContent = 'Es de ' + link.name + '. Buscando el título…';
+    let info = null; try{ info = await linkInfo(link); }catch(e){ console.warn('Sin datos del link', e); }
+    if(token !== adding.token) return;
+    if(!info && link.short){ $('lnkMsg').textContent = 'No pude abrir ese link corto. Ábrelo en Spotify y copia el link largo, el que empieza con open.spotify.com/track.'; return; }
+    adding.link = info ? info.link : link;
+    if(info){ $('lnkTitle').value = info.title; $('lnkBy').value = info.artist; }
+    $('lnkMsg').textContent = info ? (info.artist ? 'Revisa que el título y el artista estén bien.' : link.name + ' no indica el artista. Escríbelo tú.') : link.name + ' no me dio el título. Escríbelo tú; el reproductor funcionará igual.';
+    const cover = adding.link.cover; $('lnkCover').hidden = !cover; if(cover) $('lnkCover').src = cover;
+    $('lnkMore').hidden = false; $('lnkFields').hidden = !!adding.target; $('lnkOk').disabled = false;
+    if(adding.target) $('lnkMsg').textContent = info ? '«' + info.title + '», de ' + link.name : 'Link de ' + link.name;
+  }
+  $('lnkUrl').addEventListener('input', () => { clearTimeout(adding.timer); adding.token++; $('lnkOk').disabled = true; adding.timer = setTimeout(checkLink, 250); });
+  $('lnkCover').onerror = () => { $('lnkCover').hidden = true; };
+  $('lnkForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const link = adding.link; if(!link) return;
+    if(adding.target){
+      if(editing.item === adding.target) setText(withLink(adding.target.kind, $('text').value, link));
+      $('dLink').close(); return;
+    }
+    const kind = $('lnkForm').elements.kind.value, one = s => s.replace(/[{}\n]/g,' ').trim(), title = one($('lnkTitle').value) || 'Sin título', by = one($('lnkBy').value);
+    const base = kind === 'abc' ? `X:1\nT:${title}\n${by ? 'C:' + by + '\n' : ''}M:4/4\nL:1/4\nK:C\nC D E F |]\n` : `{title: ${title}}\n${by ? '{artist: ' + by + '}\n' : ''}\n# Pega o escribe aquí la letra con sus acordes\n`;
+    const content = withLink(kind, base, link), x = makeItem(kind, { ...metaOf(kind, content), content });
+    if(await store(x)){ $('dLink').close(); location.hash = '#/editar/' + x.id; }
+  });
+  function setText(value){ $('text').value = value; $('text').dispatchEvent(new Event('input')); commit(); syncMedia(); }
+
+  // ---------- Reproductor ----------
+  // Se usan los reproductores oficiales, sin nada encima y con el tamaño mínimo que pide YouTube (200 x 200).
+  const media = { key:'', slot:null, player:null, timer:null, a:null, b:null, link:null, token:0 };
+  const heard = {};   // segundo en que se quedó cada video
+  function loadYouTube(){
+    if(window.YT && YT.Player) return Promise.resolve();
+    return new Promise((ok, no) => {
+      const before = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if(before) before(); ok(); };
+      loadScript('https://www.youtube.com/iframe_api').catch(no);
+    });
+  }
+  const callPlayer = (name, ...args) => { try{ return media.player && typeof media.player[name] === 'function' ? media.player[name](...args) : undefined; }catch(e){ return undefined; } };
+  function closeMedia(){
+    media.token++; clearInterval(media.timer);
+    if(media.link && media.link.service === 'youtube'){ const t = callPlayer('getCurrentTime'); if(t) heard[media.link.id] = t; }
+    callPlayer('destroy');
+    if(media.slot) media.slot.innerHTML = '';
+    Object.assign(media, { key:'', slot:null, player:null, a:null, b:null, link:null });
+  }
+  function offerMedia(slot, link){
+    closeMedia(); slot.hidden = !link; slot.classList.remove('open');
+    if(!link){ slot.innerHTML = ''; return; }
+    media.key = link.service + link.id; media.slot = slot;
+    slot.innerHTML = `<button class="btn small" type="button" data-m="open">Escuchar en ${link.name}</button>`;
+    slot.firstChild.onclick = () => openMedia(slot, link);
+  }
+  function openMedia(slot, link){
+    closeMedia(); slot.hidden = !link; slot.classList.toggle('open', !!link);
+    if(!link){ slot.innerHTML = ''; return; }
+    const token = media.token, yt = link.service === 'youtube';
+    Object.assign(media, { key:link.service + link.id, slot, link });
+    slot.innerHTML = `<div class="frame ${link.service}"></div>` + (yt ? `<div class="mctl"><button type="button" data-m="back" aria-label="Retroceder 5 segundos">−5 s</button><button type="button" data-m="play" aria-label="Reproducir">${PLAY}</button><select data-m="rate" aria-label="Velocidad"><option value="1">1×</option></select><button type="button" data-m="loop">Repetir fragmento</button></div>` : '')
+      + `<p class="mnote" role="status"></p><div class="mlinks"><a href="${esc(link.url)}" target="_blank" rel="noopener">Abrir en ${link.name}</a><button type="button" data-m="close">Ocultar</button></div>`;
+    const frame = slot.firstChild, note = t => { slot.querySelector('.mnote').textContent = t; };
+    slot.querySelector('[data-m=close]').onclick = () => offerMedia(slot, link);
+    if(!navigator.onLine){ frame.hidden = true; if(yt) slot.querySelector('.mctl').hidden = true; note('Conéctate a internet para escucharla.'); return; }
+    if(!yt){
+      frame.innerHTML = `<iframe title="Reproductor de Spotify" src="https://open.spotify.com/embed/track/${link.id}" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      note('Spotify puede dar solo un fragmento si no has iniciado sesión.'); return;
+    }
+    const fail = t => { frame.hidden = true; slot.querySelector('.mctl').hidden = true; note(t); };
+    if(!/^https?:$/.test(location.protocol)){ fail('YouTube solo se reproduce aquí cuando la página está publicada en internet. Mientras tanto, ábrelo en YouTube.'); return; }
+    frame.innerHTML = '<div></div>';
+    const q = n => slot.querySelector(`[data-m=${n}]`);
+    loadYouTube().then(() => {
+      if(token !== media.token) return;
+      const player = new YT.Player(frame.firstChild, { width:'100%', height:'100%', videoId:link.id,
+        playerVars:{ playsinline:1, rel:0, origin:location.origin, start:Math.floor(heard[link.id] || link.start || 0) },
+        events:{
+          onReady:() => {
+            if(token !== media.token) return;
+            media.player = player;
+            const rates = callPlayer('getAvailablePlaybackRates') || [1];
+            q('rate').innerHTML = rates.map(r => `<option value="${+r}"${+r === 1 ? ' selected' : ''}>${String(+r).replace('.',',')}×</option>`).join('');
+            media.timer = setInterval(() => { const t = callPlayer('getCurrentTime'); if(media.b !== null && t >= media.b) callPlayer('seekTo', media.a, true); }, 100);
+          },
+          onStateChange:e => { if(token !== media.token) return; const on = e.data === 1 || e.data === 3; q('play').innerHTML = on ? PAUSE : PLAY; q('play').setAttribute('aria-label', on ? 'Pausar' : 'Reproducir'); },
+          onError:e => { if(token === media.token) fail({ 100:'Ese video ya no existe o es privado.', 101:'El dueño del video no permite reproducirlo en otras páginas. Ábrelo en YouTube.', 150:'El dueño del video no permite reproducirlo en otras páginas. Ábrelo en YouTube.' }[e.data] || 'YouTube no pudo reproducir este video aquí. Ábrelo en YouTube.'); }
+        } });
+    }).catch(() => { if(token === media.token) fail('No se pudo cargar el reproductor de YouTube. Revisa tu conexión.'); });
+    q('back').onclick = () => { const t = callPlayer('getCurrentTime'); if(t !== undefined) callPlayer('seekTo', Math.max(media.b !== null ? media.a : 0, t - 5), true); };
+    q('play').onclick = () => { const s = callPlayer('getPlayerState'); callPlayer(s === 1 || s === 3 ? 'pauseVideo' : 'playVideo'); };
+    q('rate').onchange = () => callPlayer('setPlaybackRate', +q('rate').value);
+    q('loop').onclick = () => {
+      const t = callPlayer('getCurrentTime'); if(t === undefined) return;
+      const clock = s => Math.floor(s/60) + ':' + String(Math.floor(s % 60)).padStart(2,'0');
+      if(media.a === null){ media.a = t; q('loop').textContent = 'Hasta aquí'; note('Repetir desde ' + clock(t) + '. Pulsa «Hasta aquí» donde termine el fragmento.'); }
+      else if(media.b === null){
+        if(t < media.a + 1){ note('El final tiene que ir después de ' + clock(media.a) + '.'); return; }
+        media.b = t; q('loop').textContent = 'Quitar repetición'; note('Repitiendo de ' + clock(media.a) + ' a ' + clock(t) + '.'); callPlayer('seekTo', media.a, true);
+      } else { media.a = media.b = null; q('loop').textContent = 'Repetir fragmento'; note(''); }
+    };
+  }
+  // En el editor el reproductor se abre solo, y cambia si se cambia el link en el texto
+  function syncMedia(){
+    if(!editing.item) return;
+    const link = linkOf(editing.item.kind, $('text').value), key = link ? link.service + link.id : '';
+    $('eLink').textContent = link ? 'Quitar link' : 'Agregar link';
+    if(key !== media.key || (key && media.slot !== $('eMedia'))) openMedia($('eMedia'), link);
+  }
+  $('eLink').onclick = () => {
+    const x = editing.item; if(!linkOf(x.kind, $('text').value)){ openLink(x); return; }
+    const before = $('text').value; setText(withLink(x.kind, before, null));
+    toast('Quité el link.', 'Deshacer', () => { if(editing.item === x) setText(before); });
+  };
+
+  // ======================= ACORDES ENCIMA DE LA LETRA =======================
+  const SECTION = /^\s*(intro(?:ducci[oó]n)?|verso|estrofa|pre-?\s?coro|coro|estribillo|puente|solo|interludio|instrumental|final|outro|verse|pre-?\s?chorus|chorus|bridge|interlude)(\s*\d{1,2})?\s*:?\s*$/i;
+  const TAB_LINE = /^\s*[A-Ga-g]?[#b]?\s*\|[-0-9hpbrsxt~\/\\|()^. ]{5,}$/;
+  function chordTokens(line){
+    const out = []; let chords = 0;
+    for(const m of line.matchAll(/\S+/g)){
+      const raw = m[0], name = raw.replace(/^\(|\)$/g, c => raw.includes('(') && raw.includes(')') && !(raw[0] === '(' && raw.endsWith(')')) ? c : '');
+      if(parseChord(name)){ out.push([m.index, name]); chords++; }
+      else if(/^(?:\||\|\||\/|%|-|–|N\.?C\.?|\(?[x×]\s?\d+\)?)$/i.test(raw)) out.push([m.index, raw, true]);
+      else return null;
+    }
+    return chords ? out : null;
+  }
+  // Devuelve null si el texto no trae acordes encima de la letra
+  function placeChords(text){
+    const wide = l => { let s = ''; for(const c of l) s += c === '\t' ? ' '.repeat(8 - s.length % 8) : c; return s.replace(/\u00a0/g,' ').replace(/\s+$/,''); };
+    const lines = text.replace(/\r\n?/g,'\n').split('\n').map(wide);
+    if(lines.some(l => [...l.matchAll(/\[([^\]]+)\]/g)].some(m => parseChord(m[1])))) return null;
+    const rows = lines.map(l => TAB_LINE.test(l) ? null : chordTokens(l));
+    if(!(rows.filter(Boolean).length > 1 || rows.some(r => r && r.filter(t => !t[2]).length > 1))) return null;
+    const out = [];
+    const alone = r => r.map(t => t[2] ? t[1] : '[' + t[1] + ']').join(' ');
+    for(let i=0;i<lines.length;i++){
+      const l = lines[i], next = lines[i+1];
+      if(TAB_LINE.test(l)){ out.push('{start_of_tab}'); while(i < lines.length && TAB_LINE.test(lines[i])) out.push(lines[i++]); i--; out.push('{end_of_tab}'); continue; }
+      if(SECTION.test(l)){ out.push('[' + l.trim().replace(/\s*:$/,'') + ']'); continue; }
+      const lead = !rows[i] && l.match(/^(\s*[^\s:][^:]{0,24}:\s+)(\S.*)$/), after = lead && chordTokens(lead[2]);
+      if(after){ out.push(lead[1].trim() + ' ' + alone(after)); continue; }
+      if(!rows[i]){ out.push(l); continue; }
+      const lyric = next !== undefined && next.trim() && !rows[i+1] && !TAB_LINE.test(next) && !SECTION.test(next) && !/^\s*(\[[^\]]+\]|\{.*\}|#.*)\s*$/.test(next);
+      if(!lyric){ out.push(alone(rows[i])); continue; }
+      let s = next;
+      for(const [at, name, mark] of [...rows[i]].reverse()) if(!mark){ s = s.padEnd(at); s = s.slice(0, at) + '[' + name + ']' + s.slice(at); }
+      out.push(s.trimStart()); i++;
+    }
+    return out.join('\n');
+  }
+  $('text').addEventListener('paste', e => {
+    if(!editing.item || editing.item.kind !== 'song') return;
+    const raw = e.clipboardData && e.clipboardData.getData('text/plain'), fixed = raw && placeChords(raw);
+    if(!fixed) return;
+    e.preventDefault();
+    const box = $('text'), from = box.selectionStart, before = box.value.slice(0, from), after = box.value.slice(box.selectionEnd);
+    // execCommand conserva el Ctrl+Z del navegador
+    if(!document.execCommand('insertText', false, fixed)){ box.setRangeText(fixed, from, box.selectionEnd, 'end'); box.dispatchEvent(new Event('input')); }
+    const done = box.value, x = editing.item;
+    toast('Acomodé los acordes sobre la letra.', 'Pegar sin cambios', () => { if(editing.item === x && box.value === done){ box.value = before + raw + after; box.dispatchEvent(new Event('input')); } else toast('Ya cambiaste el texto. Usa Ctrl+Z para volver.'); });
+  });
 
   // ======================= APLICACIÓN INSTALABLE =======================
   const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
