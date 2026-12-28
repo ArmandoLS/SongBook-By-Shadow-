@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "SongBook By Shadow",
+  "short_name": "SongBook",
+  "description": "Lee tus canciones con acordes y tus partituras, y afina tus instrumentos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f07368",
+  "theme_color": "#ffffff",
+  "categories": ["music", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Afinador", "url": "./#/afinador" },
+    { "name": "Canciones", "url": "./#/canciones" },
+    { "name": "Partituras", "url": "./#/partituras" }
+  ]
+}
